@@ -1,7 +1,7 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { teams, type Operator, type Team } from './roster';
-import { compareWins, readWins, saveWin, storagePrefix, type Wins } from './wins';
+import { readWins, saveWin, storagePrefix, type Wins } from './wins';
 import './app.css';
 
 const pathfinders = teams.flatMap(team => team.ops);
@@ -43,7 +43,6 @@ function OperatorRow({ operator, win, toggle }: {
 
 function TeamPanel({ team, wins, toggle }: { team: Team; wins: Wins; toggle: Toggle }) {
   const count = team.ops.filter(operator => wins[operator.id]).length;
-  const ordered = [...team.ops].sort((left, right) => compareWins(left, right, wins));
   return (
     <section className={'team ' + team.id} aria-labelledby={team.id}>
       <header className="team-header">
@@ -53,7 +52,7 @@ function TeamPanel({ team, wins, toggle }: { team: Team; wins: Wins; toggle: Tog
         </span>
       </header>
       <ul className="operators" aria-label={team.title + ' Pathfinders'}>
-        {ordered.map(operator => <OperatorRow key={operator.id} operator={operator} win={wins[operator.id]} toggle={toggle} />)}
+        {team.ops.map(operator => <OperatorRow key={operator.id} operator={operator} win={wins[operator.id]} toggle={toggle} />)}
       </ul>
       <div className="optional">
         <h3>Optional recruit</h3>

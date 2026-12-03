@@ -76,11 +76,12 @@ h1 { margin: 0; font-size: clamp(2.35rem, 5.7vw, 4.5rem); line-height: 1.03; let
 .operator-meta span { margin-top: 3px; color: var(--muted); font-size: .73rem; line-height: 1.15; }
 .operator time { color: #c8cfdf; font-size: .77rem; font-variant-numeric: tabular-nums; white-space: nowrap; grid-column: 3; }
 .operator input { grid-column: 4; appearance: none; width: 19px; height: 19px; margin: 0; border: 1px solid #748197; border-radius: 5px; display: grid; place-items: center; cursor: pointer; }
-.operator input:checked { color: #141922; background: var(--accent); border-color: var(--accent); }
+.operator input:checked { color: #c5c8d0; background: #343840; border-color: #7b828e; }
 .operator input:checked::after { content: ""; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
-.operator.won .operator-label { background: #202737; }
-.operator.won .operator-label:hover { background: #2a3347; }
-.operator:not(.won) + .operator.won { margin-top: 5px; padding-top: 5px; }
+.operator.won .operator-icon { filter: grayscale(1); opacity: .55; }
+.operator.won .operator-meta, .operator.won .operator-meta span, .operator.won time { color: #9da1aa; }
+.operator.won .operator-label:hover { background: #232730; }
+.operator.won .operator-label:focus-within { outline-color: #8b929f; }
 .optional { padding: 9px 0 4px; border-top: 1px dashed #41485a; background: #171b27; }
 .optional h3 { margin: 0 19px; color: #b6bfd1; text-transform: uppercase; letter-spacing: .08em; font-size: .66rem; }
 .optional .operators { padding-top: 2px; }

@@ -1,4 +1,4 @@
-import { teams, type Operator } from './roster';
+import { teams } from './roster';
 
 export type Wins = Partial<Record<string, number>>;
 type StorageState = { wins: Wins; available: boolean };
@@ -22,10 +22,4 @@ export function readWins(): StorageState {
   } catch {
     return { wins, available: false };
   }
-}
-
-export function compareWins(left: Operator, right: Operator, wins: Wins) {
-  const leftTime = wins[left.id] ?? 0;
-  const rightTime = wins[right.id] ?? 0;
-  return Number(Boolean(leftTime)) - Number(Boolean(rightTime)) || rightTime - leftTime;
 }
