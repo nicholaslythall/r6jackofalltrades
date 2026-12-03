@@ -7,7 +7,10 @@ import './app.css';
 const pathfinders = teams.flatMap(team => team.ops);
 
 const fullDate = new Intl.DateTimeFormat('en-AU', {
-  dateStyle: 'long', timeStyle: 'short',
+  dateStyle: 'long',
+});
+const localTime = new Intl.DateTimeFormat('en-AU', {
+  timeStyle: 'short',
 });
 
 type Toggle = (id: string, checked: boolean) => void;
@@ -24,12 +27,13 @@ function OperatorRow({ operator, win, toggle }: {
         <span className="operator-meta">
           <strong id={labelId}>{operator.name}</strong>
           <span>{operator.unit}</span>
-          {win && (
-            <time id={dateId} dateTime={new Date(win).toISOString()}>
-              {fullDate.format(win)}
-            </time>
-          )}
         </span>
+        {win && (
+          <time id={dateId} dateTime={new Date(win).toISOString()}>
+            <span>{fullDate.format(win)}</span>{' '}
+            <span>{localTime.format(win)}</span>
+          </time>
+        )}
         <input type="checkbox" checked={Boolean(win)}
           aria-labelledby={labelId} aria-describedby={win ? dateId : undefined}
           onChange={(event: ChangeEvent<HTMLInputElement>) => toggle(operator.id, event.currentTarget.checked)} />
