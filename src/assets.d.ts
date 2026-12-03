@@ -1,6 +1,6 @@
 declare module '*.css';
 
-declare module '*.svg' {
-  const dataUrl: string;
-  export default dataUrl;
+declare module 'r6-icon:*' {
+  const iconUrl: string;
+  export default iconUrl;
 }

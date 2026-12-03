@@ -11,13 +11,13 @@ npm ci
 npm run build
 ```
 
-Open `jack-of-all-trades.html` in a browser. The build bundles the app, styles, and icons into that one file. You can run the file offline by double-clicking it.
+Open `jack-of-all-trades.html` in a browser. The build embeds the operator icons from the pinned upstream npm package in the single HTML file, which you can open offline.
 
 Win dates and progress are held in the browser’s local storage. Keep the HTML at the same path and use the same browser profile to retain progress when you rebuild. Copying the HTML to another device gives you a fresh tracker there.
 
 ## Publish to GitHub Pages
 
-Run `npm run build:pages` to generate `docs/index.html`. Commit that file with the source changes and push to `main`. GitHub Pages uses the `/docs` folder on `main` as its publishing source. The hosted tracker keeps its own progress in each browser profile.
+Run `npm run build:pages` to generate `docs/index.html`. Commit that file with the source changes and push to `main`. GitHub Pages uses the `/docs` folder on `main` as its publishing source. The hosted tracker loads the operator icons from the pinned r6operators release on jsDelivr and keeps its own progress in each browser profile.
 
 ## Source files
 
