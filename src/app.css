@@ -64,7 +64,7 @@ h1 { margin: 0; font-size: clamp(2.35rem, 5.7vw, 4.5rem); line-height: 1.03; let
 .operator + .operator { border-top: 1px solid #2b3242; }
 .operator-label {
   position: relative;
-  display: grid; grid-template-columns: 39px minmax(0, 1fr) auto 20px;
+  display: grid; grid-template-columns: 39px minmax(0, 1fr) 20px;
   gap: 11px; align-items: center; min-height: 50px; padding: 4px 9px;
   cursor: pointer; border-radius: 6px;
 }
@@ -74,8 +74,8 @@ h1 { margin: 0; font-size: clamp(2.35rem, 5.7vw, 4.5rem); line-height: 1.03; let
 .operator-meta { display: grid; align-content: center; min-width: 0; }
 .operator-meta strong { font-size: .99rem; line-height: 1.15; }
 .operator-meta span { margin-top: 3px; color: var(--muted); font-size: .73rem; line-height: 1.15; }
-.operator time { color: #c8cfdf; font-size: .77rem; font-variant-numeric: tabular-nums; white-space: nowrap; grid-column: 3; }
-.operator input { grid-column: 4; appearance: none; width: 19px; height: 19px; margin: 0; border: 1px solid #748197; border-radius: 5px; display: grid; place-items: center; cursor: pointer; }
+.operator-meta time { margin-top: 4px; font-size: .77rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.operator input { appearance: none; width: 19px; height: 19px; margin: 0; border: 1px solid #748197; border-radius: 5px; display: grid; place-items: center; cursor: pointer; }
 .operator input:checked { color: #c5c8d0; background: #343840; border-color: #7b828e; }
 .operator input:checked::after { content: ""; width: 9px; height: 5px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
 .operator.won .operator-icon { filter: grayscale(1); opacity: .55; }
