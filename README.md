@@ -2,6 +2,10 @@
 
 A React and TypeScript tracker for the Rainbow Six Siege achievement. The 20 Pathfinders count towards the main total. Striker and Sentry are optional.
 
+[Open the live tracker](https://nicholaslythall.github.io/r6jackofalltrades/)
+
+![Jack of All Trades tracker showing the attacker and defender checklists](assets/tracker-screenshot.jpg)
+
 ## Build and open
 
 With Node.js 20 or newer, run these commands from the project folder.
